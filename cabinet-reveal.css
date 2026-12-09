@@ -1,0 +1,9 @@
+/* One reveal per content group. Opacity alone leaves all geometry intact. */
+@media (prefers-reduced-motion:no-preference){
+ .reveal-pending:not(:focus-within){opacity:0}
+ .reveal-enter:not(:focus-within){animation:alavia-content-in 680ms cubic-bezier(.36,.1,.25,1) var(--reveal-delay,0ms) both}
+ .reveal-delay-1{--reveal-delay:50ms}
+ .reveal-delay-2{--reveal-delay:100ms}
+ .reveal-delay-3{--reveal-delay:150ms}
+}
+@keyframes alavia-content-in{from{opacity:0}to{opacity:1}}
