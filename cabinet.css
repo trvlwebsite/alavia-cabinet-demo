@@ -101,10 +101,12 @@ a:focus-visible,select:focus-visible,button:focus-visible { outline:2px solid #f
   position:relative;
   isolation:isolate;
   border-color:#f2f2f23e;
-  background:#101010;
+  --card-paper-size:var(--texture-w) var(--texture-h);
+  background:#d0d0d0 url("paper.webp?v=19") left top / var(--card-paper-size) repeat;
+  background-blend-mode:multiply;
   box-shadow:0 10px 24px #00000036
 }
-.request:focus-within { border-color:#f2f2f28c; background:#151515 }
+.request:focus-within { border-color:#f2f2f28c; background-color:#f0f0f0 }
 .request h3 { font-size:clamp(1.45rem,4.2vw,2.38rem); font-weight:500; text-wrap:wrap }
 .number { color:#b0b0b0; font-size:.8rem; letter-spacing:.01em }
 .badge {
@@ -134,6 +136,7 @@ a:focus-visible,select:focus-visible,button:focus-visible { outline:2px solid #f
 .group:not(:has(.period)) p { font-size:.9rem; color:#d5d5d5 }
 .status-form { border-color:#f2f2f225 }
 @media (max-width:760px) {
+  .request { --card-paper-size:656px 416px }
   .group:has(.period) { display:block }
   .group:has(.period) h4 { margin-bottom:8px }
 }
@@ -143,7 +146,7 @@ a:focus-visible,select:focus-visible,button:focus-visible { outline:2px solid #f
   .filter button { font-size:.875rem }
 }
 @media (hover:hover) and (pointer:fine) {
-  .request:hover { z-index:1; border-color:#f2f2f28c; background:#151515; box-shadow:0 15px 32px #00000066 }
+  .request:hover { z-index:1; border-color:#f2f2f28c; background-color:#f0f0f0; box-shadow:0 15px 32px #00000066 }
 }
 @media (prefers-reduced-motion:no-preference) {
   .filter button::after { transition:transform 190ms ease }
@@ -152,4 +155,5 @@ a:focus-visible,select:focus-visible,button:focus-visible { outline:2px solid #f
   .request { transition:transform 290ms cubic-bezier(.2,.7,.25,1), background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease }
   .request:hover { transform:scale(1.013) }
 }
+
 
